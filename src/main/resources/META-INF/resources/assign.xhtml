@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition template="/layout.xhtml">
+    <ui:define name="content">
+        <h2>Assign Training</h2>
+        <p:messages id="msgs" showDetail="true" closable="true"/>
+
+        <h:form id="assignForm">
+            <p:panelGrid columns="2" layout="grid">
+                <p:outputLabel value="Employee:"/>
+                <p:selectOneMenu id="employeeSelect" value="#{assignTrainingBean.selectedEmployee}"
+                                 required="true" requiredMessage="Please select an employee">
+                    <f:selectItem itemLabel="-- Select Employee --" itemValue="#{null}"/>
+                    <f:selectItems value="#{assignTrainingBean.activeEmployees}"
+                                   var="emp" itemLabel="#{emp.fullName}"
+                                   itemValue="#{emp}"/>
+                </p:selectOneMenu>
+
+                <p:outputLabel value="Courses:"/>
+                <p:selectManyCheckbox id="courseSelect" value="#{assignTrainingBean.selectedCourses}"
+                                      layout="pageDirection"
+                                      required="true" requiredMessage="Please select at least one course">
+                    <f:selectItems value="#{assignTrainingBean.activeCourses}"
+                                   var="course" itemLabel="#{course.name} (#{course.dueDays} days)"
+                                   itemValue="#{course}"/>
+                </p:selectManyCheckbox>
+            </p:panelGrid>
+
+            <p:commandButton value="Assign"
+                             action="#{assignTrainingBean.assign}"
+                             update=":assignForm,:msgs"
+                             style="margin-top:12px;"/>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Employee Training Tracker</title>
+    <h:outputStylesheet>
+        body { margin:0; font-family: 'Segoe UI', sans-serif; }
+        .header { background: #2c3e50; color: #fff; padding: 12px 24px; font-size: 20px; }
+        .header a { color: #eee; text-decoration: none; margin-right: 24px; font-size: 14px; }
+        .header a:hover { color: #fff; text-decoration: underline; }
+        .content { padding: 24px; }
+    </h:outputStylesheet>
+</h:head>
+<h:body>
+    <div class="header">
+        Employee Training Tracker
+        <div style="margin-top:6px;">
+            <a href="#{request.contextPath}/employees.xhtml">Employees</a>
+            <a href="#{request.contextPath}/courses.xhtml">Training Courses</a>
+            <a href="#{request.contextPath}/assign.xhtml">Assign Training</a>
+            <a href="#{request.contextPath}/training.xhtml">Employee Training</a>
+        </div>
+    </div>
+    <div class="content">
+        <ui:insert name="content"/>
+    </div>
+</h:body>
+</html>

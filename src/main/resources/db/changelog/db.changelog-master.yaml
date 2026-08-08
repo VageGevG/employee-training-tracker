@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-employee.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-training-course.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-employee-training.yaml
+      relativeToChangelogFile: true

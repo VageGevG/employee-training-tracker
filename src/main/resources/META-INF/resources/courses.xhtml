@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<ui:composition template="/layout.xhtml">
+    <ui:define name="content">
+        <h2>Training Courses</h2>
+        <p:messages id="msgs" showDetail="true" closable="true"/>
+
+        <h:form id="courseForm">
+            <p:dataTable id="courseTable" var="course"
+                         value="#{courseBean.courses}"
+                         rowKey="#{course.id}"
+                         paginator="true" rows="10"
+                         emptyMessage="No courses found.">
+                <p:column headerText="Name">
+                    <h:outputText value="#{course.name}"/>
+                </p:column>
+                <p:column headerText="Description">
+                    <h:outputText value="#{course.description}"/>
+                </p:column>
+                <p:column headerText="Due Days">
+                    <h:outputText value="#{course.dueDays}"/>
+                </p:column>
+                <p:column headerText="Active">
+                    <h:outputText value="#{course.active ? 'Yes' : 'No'}"/>
+                </p:column>
+                <p:column headerText="Actions">
+                    <p:commandButton value="Edit" update=":dlgCourse"
+                                     oncomplete="PF('dlgCourse').show()"
+                                     action="#{courseBean.prepareEdit(course)}"/>
+                    <p:commandButton value="#{course.active ? 'Deactivate' : 'Inactive'}"
+                                     disabled="#{!course.active}"
+                                     action="#{courseBean.deactivate(course.id)}"
+                                     update=":courseForm:courseTable,:msgs"/>
+                </p:column>
+            </p:dataTable>
+
+            <p:commandButton value="Add Course" update=":dlgCourse"
+                             oncomplete="PF('dlgCourse').show()"
+                             action="#{courseBean.prepareAdd}"/>
+        </h:form>
+
+        <p:dialog id="dlgCourse" header="Training Course" widgetVar="dlgCourse"
+                  modal="true" width="500">
+            <h:form id="editForm">
+                <p:panelGrid columns="2">
+                    <p:outputLabel value="Name:"/>
+                    <p:inputText value="#{courseBean.selectedCourse.name}" required="true"
+                                 requiredMessage="Course name is required."/>
+
+                    <p:outputLabel value="Description:"/>
+                    <p:inputTextarea value="#{courseBean.selectedCourse.description}" rows="3"/>
+
+                    <p:outputLabel value="Due Days:"/>
+                    <p:inputText value="#{courseBean.selectedCourse.dueDays}" required="true"
+                                 requiredMessage="Due days is required.">
+                        <f:validateLongRange minimum="1"/>
+                    </p:inputText>
+
+                    <p:outputLabel value="Active:"/>
+                    <p:selectBooleanCheckbox value="#{courseBean.selectedCourse.active}"/>
+                </p:panelGrid>
+                <div style="margin-top:12px;">
+                    <p:commandButton value="Save" action="#{courseBean.save}"
+                                     update=":courseForm:courseTable,:msgs"
+                                     oncomplete="if (args &amp;&amp; !args.validationFailed) { PF('dlgCourse').hide(); }"/>
+                    <p:commandButton value="Cancel" type="button" onclick="PF('dlgCourse').hide()"/>
+                </div>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>
+</html>
